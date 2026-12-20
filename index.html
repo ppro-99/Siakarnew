@@ -45,17 +45,17 @@
       background: #e6d8c3;
     }
 
-    /* Instant Splash Screen (Tampil < 50ms saat buka PWA sambil iframe Apps Script memuat) */
+    /* Unified Instant Splash Screen — Identik 1:1 dengan #loading-view di Page.html */
     .gh-splash {
       position: fixed;
       inset: 0;
       z-index: 9000;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      background: radial-gradient(circle at center, #f4ecdd 0%, #e6d8c3 100%);
+      background: #e6d8c3;
       transition: opacity 0.22s ease, visibility 0.22s ease;
     }
     .gh-splash.is-hide {
@@ -63,44 +63,113 @@
       visibility: hidden;
       pointer-events: none;
     }
-    .gh-splash-logo {
-      width: 150px;
-      max-width: 52vw;
-      height: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 3px 5px rgba(46, 28, 14, 0.22));
-      animation: ghFloat 1.8s ease-in-out infinite;
+    .siakar-loader {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 196px;
+      margin: 0 auto 10px;
+      padding: 28px 0 4px;
+      user-select: none;
     }
-    .gh-splash-bar {
-      width: 138px;
-      height: 10px;
-      padding: 1.5px;
-      background: #5c4534;
-      border: 1.5px solid #4a3628;
+    .sk-leaf {
+      width: 158px;
+      height: 70px;
+      margin-bottom: -10px;
+      display: block;
+      transform-origin: center 75%;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 2.5px 0 rgba(79, 56, 40, 0.24));
+      animation: sk-leaf-fall 3.2s ease-in-out 0.24s infinite both;
+    }
+    .sk-word {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.6px;
+      color: #e2a556;
+      -webkit-text-stroke: 2.8px #4f3828;
+      paint-order: stroke fill;
+      text-shadow: 0 2px 0 #8a5120, 0 3.5px 0 #4f3828, 0 5px 8px rgba(46, 28, 14, 0.22);
+    }
+    .sk-sp { display: inline-block; width: 7px; }
+    .sk-ch {
+      display: inline-block;
+      will-change: transform, opacity;
+      animation-duration: 3.2s;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      animation-iteration-count: infinite;
+      animation-fill-mode: both;
+    }
+    .sk-c1 { animation-name: sk-in-left;  animation-delay: 0.00s; }
+    .sk-c2 { animation-name: sk-in-left;  animation-delay: 0.06s; }
+    .sk-c3 { animation-name: sk-in-mid;   animation-delay: 0.12s; }
+    .sk-c4 { animation-name: sk-in-mid;   animation-delay: 0.18s; }
+    .sk-c5 { animation-name: sk-in-right; animation-delay: 0.24s; }
+    .sk-c6 { animation-name: sk-in-right; animation-delay: 0.30s; }
+    .sk-sub {
+      margin-top: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.35px;
+      color: #4f3828;
+      will-change: transform, opacity;
+      animation: sk-sub-in 3.2s ease 0.34s infinite both;
+    }
+    .gh-splash-pill {
+      margin-top: 8px;
+      padding: 6px 14px;
       border-radius: 999px;
-      overflow: hidden;
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
-    }
-    .gh-splash-fill {
-      width: 46%;
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #178e53 0%, #32d089 65%, #e2a556 100%);
-      animation: ghSlide 1.15s ease-in-out infinite;
-    }
-    .gh-splash-txt {
+      background: rgba(251, 248, 241, 0.65);
+      border: 1px solid rgba(104, 79, 60, 0.22);
+      color: #4f3828;
       font-size: 11.5px;
       font-weight: 700;
-      color: #5c4331;
-      letter-spacing: 0.2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
-    @keyframes ghFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
+    .gh-mini-spin {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid rgba(150, 94, 45, 0.25);
+      border-top-color: #965e2d;
+      animation: ghSpin 0.75s linear infinite;
+      flex-shrink: 0;
     }
-    @keyframes ghSlide {
-      0% { transform: translateX(-115%); }
-      100% { transform: translateX(240%); }
+    @keyframes ghSpin { to { transform: rotate(360deg); } }
+    @keyframes sk-in-left {
+      0%, 2%   { opacity: 0; transform: translate3d(-18px, 16px, 0) scale(0.65) rotate(-10deg); }
+      14%, 66% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      80%, 100%{ opacity: 0; transform: translate3d(-20px, -10px, 0) scale(0.65) rotate(-12deg); }
+    }
+    @keyframes sk-in-mid {
+      0%, 2%   { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.65); }
+      14%, 66% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      80%, 100%{ opacity: 0; transform: translate3d(0, 18px, 0) scale(0.65); }
+    }
+    @keyframes sk-in-right {
+      0%, 2%   { opacity: 0; transform: translate3d(18px, 16px, 0) scale(0.65) rotate(10deg); }
+      14%, 66% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      80%, 100%{ opacity: 0; transform: translate3d(20px, -10px, 0) scale(0.65) rotate(12deg); }
+    }
+    @keyframes sk-leaf-fall {
+      0%       { opacity: 0; transform: translate3d(-34px, -58px, 0) rotate(-18deg) scale(0.86); }
+      9%       { opacity: 1; transform: translate3d(24px, -36px, 0) rotate(14deg) scale(0.93); }
+      19%      { opacity: 1; transform: translate3d(-16px, -18px, 0) rotate(-10deg) scale(0.97); }
+      27%      { opacity: 1; transform: translate3d(5px, -4px, 0) rotate(3.5deg) scale(1.01); }
+      34%, 64% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+      80%, 100%{ opacity: 0; transform: translate3d(26px, -24px, 0) rotate(12deg) scale(0.82); }
+    }
+    @keyframes sk-sub-in {
+      0%, 22%  { opacity: 0; transform: translate3d(0, 6px, 0); }
+      34%, 62% { opacity: 1; transform: translate3d(0, 0, 0); }
+      76%, 100%{ opacity: 0; transform: translate3d(0, 6px, 0); }
     }
 
     /* Overlay Bersama (QR & Live Selfie) — Tema Ribbon Tan & Parchment 3D */
@@ -292,9 +361,31 @@
 </head>
 <body>
   <div id="gh-splash" class="gh-splash" role="status" aria-label="Membuka Si Akar">
-    <img src="./logo-siakar-header.png" alt="Si Akar" class="gh-splash-logo" onerror="this.style.display='none'">
-    <div class="gh-splash-bar"><div class="gh-splash-fill"></div></div>
-    <div class="gh-splash-txt">Membuka Si Akar...</div>
+    <div class="siakar-loader">
+      <svg class="sk-leaf" viewBox="0 0 220 96" aria-hidden="true">
+        <defs>
+          <linearGradient id="ghLeafGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2ec278"/>
+            <stop offset="58%" stop-color="#178e53"/>
+            <stop offset="100%" stop-color="#0e5c35"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#ghLeafGrad)" stroke="#4f3828" stroke-width="3.2" stroke-linejoin="round" d="M50 44C76 12 118 2 152 10C182 18 202 38 212 64C196 55 184 48 174 44C166 36 158 29 148 29C141 29 136 35 128 35C118 35 108 18 99 18C90 18 79 31 72 34C66 32 61 39 55 42C53 43 51 43 50 44Z"/>
+        <path fill="url(#ghLeafGrad)" stroke="#4f3828" stroke-width="3.2" stroke-linejoin="round" d="M10 89C9 82 11 76 17 71C42 54 78 44 122 44C158 44 188 51 212 64C180 62 152 68 124 74C96 79 76 74 62 63C42 70 26 81 16 92C13 94 10.5 92 10 89Z"/>
+        <path stroke="rgba(255,255,255,0.42)" stroke-width="2.2" stroke-linecap="round" fill="none" d="M72 28Q118 6 164 20"/>
+        <path stroke="#4f3828" stroke-width="5.2" stroke-linecap="round" fill="none" d="M92 45Q112 49 124 61M128 45Q146 49 156 58M162 48Q176 51 186 56"/>
+        <path stroke="#e6d8c3" stroke-width="2.6" stroke-linecap="round" fill="none" d="M92 45Q112 49 124 61M128 45Q146 49 156 58M162 48Q176 51 186 56"/>
+      </svg>
+      <div class="sk-word" aria-hidden="true">
+        <span class="sk-ch sk-c1">s</span><span class="sk-ch sk-c2">i</span><span class="sk-sp"></span><span class="sk-ch sk-c3">a</span><span class="sk-ch sk-c4">k</span><span class="sk-ch sk-c5">a</span><span class="sk-ch sk-c6">r</span>
+      </div>
+      <div class="sk-sub" aria-hidden="true">sistem absensi karyawan</div>
+    </div>
+    <div class="gh-splash-pill">
+      <span class="gh-mini-spin" aria-hidden="true"></span>
+      <span id="gh-splash-txt">Membuka Si Akar...</span>
+    </div>
+  </div>
   </div>
   <iframe
     id="siakar-frame"
@@ -856,7 +947,14 @@
       window.addEventListener('message', function (event) {
         if (!event.data || !GAS_ORIGIN_REGEX.test(event.origin)) return;
 
-        if (event.data.type === 'SIAKAR_SAVE_SESSION') {
+        if (event.data.type === 'SIAKAR_APP_READY') {
+          hideSplash_();
+          return;
+        } else if (event.data.type === 'SIAKAR_SPLASH_TEXT' && event.data.text) {
+          const tEl = document.getElementById('gh-splash-txt');
+          if (tEl) tEl.textContent = String(event.data.text);
+          return;
+        } else if (event.data.type === 'SIAKAR_SAVE_SESSION') {
           try {
             if (event.data.sessionToken) localStorage.setItem('siakar_gh_token', String(event.data.sessionToken));
             if (event.data.user) localStorage.setItem('siakar_gh_user', JSON.stringify(event.data.user));
@@ -903,14 +1001,22 @@
 
       const splashEl = document.getElementById('gh-splash');
       const frameEl = document.getElementById('siakar-frame');
+      let splashFailsafe = setTimeout(hideSplash_, 12000);
       function hideSplash_() {
+        if (splashFailsafe) { clearTimeout(splashFailsafe); splashFailsafe = null; }
         if (splashEl && !splashEl.classList.contains('is-hide')) {
           splashEl.classList.add('is-hide');
-          setTimeout(function () { splashEl.style.display = 'none'; }, 260);
+          setTimeout(function () { splashEl.style.display = 'none'; }, 240);
         }
       }
-      if (frameEl) frameEl.addEventListener('load', hideSplash_, { once: true });
-      setTimeout(hideSplash_, 4500);
+      if (frameEl) {
+        frameEl.addEventListener('load', function () {
+          const tEl = document.getElementById('gh-splash-txt');
+          if (tEl && tEl.textContent === 'Membuka Si Akar...') {
+            tEl.textContent = 'Menyiapkan akun & absensi...';
+          }
+        }, { once: true });
+      }
 
       window.addEventListener('pagehide', function () {
         stopQrScanner();
